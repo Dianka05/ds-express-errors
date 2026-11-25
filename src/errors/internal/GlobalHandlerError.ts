@@ -19,4 +19,4 @@ class GlobalHandlerSettingMissing extends InternalError {
     }
 }
 
-module.exports = {GlobalHandlerAlreadySet, GlobalHandlerInvalid, GlobalHandlerSettingMissing}
+export {GlobalHandlerAlreadySet, GlobalHandlerInvalid, GlobalHandlerSettingMissing}

@@ -20,4 +20,4 @@ class ConfigInvalid extends InternalError {
 }
 
 
-module.exports = {ConfigAlreadySet, ConfigInvalid, ConfigSettingMissing}
+export {ConfigAlreadySet, ConfigInvalid, ConfigSettingMissing}
