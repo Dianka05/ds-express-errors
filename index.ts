@@ -1,5 +1,6 @@
+import AppError from "./src/errors/AppError"
+
 const { setConfig } = require("./src/config/config")
-const AppError = require("./src/errors/AppError")
 const { logError, logInfo, logWarning, logDebug } = require("./src/logger/logger")
 const { asyncHandler } = require("./src/middleware/asyncHandler")
 const { errorHandler, initGlobalHandlers, gracefulHttpClose } = require("./src/middleware/errorHandler")
@@ -19,9 +20,9 @@ const Errors = {
     BadGateway,
     ServiceUnavailable,
     GatewayTimeout
-}
+} satisfies Record<string, typeof AppError>
 
-module.exports = {
+export {
     AppError,
     errorHandler,
     asyncHandler,
