@@ -45,7 +45,7 @@
     "winston support"
   ],
   "author": "Diana Stoyka",
-  "license": "MIT",
+  "license": "Zlib",
   "engines": {
     "node": ">=14.0.0"
   },

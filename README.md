@@ -10,6 +10,18 @@ It provides ready-to-use error classes (HTTP Presets), a centralized error handl
 
 ---
 
+## Authorship & License
+
+- **Original Author:** Diana Stoyka
+- **Package:** `ds-express-errors`
+- **Repository:** [Dianka05/ds-express-errors](https://github.com/Dianka05/ds-express-errors)
+- **Website:** [ds-express-errors.dev](https://ds-express-errors.dev)
+- **License:** [Zlib](./LICENSE)
+
+> **Attribution:** Under the Zlib License, you may freely use, modify, and redistribute this software, including for commercial purposes. However, the origin of this software must not be misrepresented (you must not claim that you wrote the original software), altered source versions must be plainly marked as such, and the license notice must not be removed or altered from any source distribution.
+
+---
+
 > [!NOTE]
 > #### **README is a preview, not the final documentation**
 > A more detailed guide is available at [ds-express-errors](https://ds-express-errors.dev)
@@ -502,5 +514,5 @@ Author: Diana Stoyka
 
 Package Name: ds-express-errors
 
-Licence: [MIT](https://github.com/Dianka05/ds-express-errors?tab=MIT-1-ov-file)
+License: [Zlib](https://github.com/Dianka05/ds-express-errors/blob/master/LICENSE)
 

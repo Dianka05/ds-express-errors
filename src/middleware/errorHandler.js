@@ -1,3 +1,10 @@
+/*!
+ * ds-express-errors
+ * Copyright (c) 2025-2026 Diana Stoyka
+ * SPDX-License-Identifier: Zlib
+ * https://github.com/Dianka05/ds-express-errors
+ */
+
 const { config, checkIsDev } = require('../config/config')
 const AppError = require('../errors/AppError')
 const { GlobalHandlerAlreadySet, GlobalHandlerInvalid } = require('../errors/internal/GlobalHandlerError')

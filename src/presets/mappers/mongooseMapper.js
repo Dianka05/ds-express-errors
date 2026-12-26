@@ -1,3 +1,10 @@
+/*!
+ * ds-express-errors
+ * Copyright (c) 2025-2026 Diana Stoyka
+ * SPDX-License-Identifier: Zlib
+ * https://github.com/Dianka05/ds-express-errors
+ */
+
 const { safeStringify } = require("../../utils/safeStringify")
 const { BadRequest, Conflict } = require("../presets")
 

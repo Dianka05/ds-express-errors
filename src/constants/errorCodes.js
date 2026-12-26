@@ -1,3 +1,10 @@
+/*!
+ * ds-express-errors
+ * Copyright (c) 2025-2026 Diana Stoyka
+ * SPDX-License-Identifier: Zlib
+ * https://github.com/Dianka05/ds-express-errors
+ */
+
 const CONFIG_CODES = {
     CONFIG_INVALID: 'ERR_DS_EXPRESS_ERRORS_CONFIG_INVALID',
     CONFIG_ALREADY_SET: 'ERR_DS_EXPRESS_ERRORS_CONFIG_ALREADY_SET',

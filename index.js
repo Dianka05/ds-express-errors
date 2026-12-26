@@ -1,3 +1,10 @@
+/*!
+ * ds-express-errors
+ * Copyright (c) 2025-2026 Diana Stoyka
+ * SPDX-License-Identifier: Zlib
+ * https://github.com/Dianka05/ds-express-errors
+ */
+
 const { setConfig } = require("./src/config/config")
 const AppError = require("./src/errors/AppError")
 const { logError, logInfo, logWarning, logDebug } = require("./src/logger/logger")
