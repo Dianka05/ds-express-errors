@@ -1,7 +1,8 @@
-const { BadRequest, Conflict } = require("../presets")
-import safeStringify from './../../utils/safeStringify';
+import { BadRequest, Conflict } from '../presets';
+import safeStringify from '../../utils/safeStringify';
+import { Request } from 'express';
 
-const mongooseMapper = (err, req, isDevEnvironment) => {
+const mongooseMapper = (err: any, req: Request, isDevEnvironment: boolean) => {
     const { name, code } = err
 
     if (code === 11000 || code === 11001) { //MONGOOSE
@@ -9,11 +10,11 @@ const mongooseMapper = (err, req, isDevEnvironment) => {
     } else if (name === 'ValidationError' && err.errors) {
         const {errors} = err
         const formattedMessage = Object.values(errors)
-            .map(e => {
+            .map((e: any) => {
                 return `${e.message} = [Value]: "${e.value}"`
             }).join('; ')
         const formattedMessageProd = Object.values(errors)
-            .map(e => {
+            .map((e: any) => {
                 return e.message
             }).join('; ')
         return BadRequest(`${isDevEnvironment ? formattedMessage : formattedMessageProd}`)
@@ -22,4 +23,4 @@ const mongooseMapper = (err, req, isDevEnvironment) => {
     }
 }
 
-module.exports = {mongooseMapper}
+export default mongooseMapper

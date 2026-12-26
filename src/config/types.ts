@@ -1,5 +1,5 @@
+import AppError from "../errors/AppError";
 import { Request } from 'express'
-import { AppError } from "../errors/AppError"
 
 export interface ConfigOptions {
     req: Request
@@ -51,19 +51,19 @@ export interface Logger {
 } 
 
 export interface ErrorMapper {
-    (err: AppError | Error, req: Request): AppError | Error | undefined | null;
+    (err: AppError | Error, req?: Request): AppError | Error
 }
 
 type NeedMappers = 'zod' | 'joi' | 'expressValidator' | 'mongoose' | 'prisma' | 'sequelize' | 'jwt'
 
 export interface ErrorConfig {
     customLogger?: Logger | null
-    customMappers?: ErrorMapper[]
-    errorClasses?: ErrorClasses
+    customMappers?: ErrorMapper[] | null
+    errorClasses?: ErrorClasses | null
     devEnvironments?: string[]
-    needMappers?: NeedMappers[]
+    needMappers?: NeedMappers[] | null
     maxLoggerRequests?: number
-    formatError?: (err: AppError | Error, options: ConfigOptions) => any
+    formatError: (err: AppError, options: ConfigOptions) => any
 }
 
-export function setConfig(options: Partial<ErrorConfig>): void
+export type SetConfig = (newOptions: Partial<ErrorConfig>) => void

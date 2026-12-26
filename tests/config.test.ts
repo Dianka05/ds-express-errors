@@ -1,7 +1,6 @@
-const { errorHandler } = require('../src/middleware/errorHandler');
-import AppError from './../src/errors/AppError';
-const { resetSetConfigCalled } = require('../src/config/config');
-const { setConfig } = require('../src/config/config');
+import { resetSetConfigCalled, setConfig } from '../src/config/config';
+import { errorHandler } from '../src/middleware/errorHandler';
+import AppError from '../src/errors/AppError';
 
 
 describe('setConfig Configuration', () => {

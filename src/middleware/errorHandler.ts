@@ -1,12 +1,15 @@
-const { config, checkIsDev } = require('../config/config')
-import AppError from './../errors/AppError';
-const { GlobalHandlerAlreadySet, GlobalHandlerInvalid } = require('../errors/internal/GlobalHandlerError')
-const { logError, logWarning } = require('../logger/logger')
-const { mapErrorNameToPreset } = require('../presets/errorMapper')
-const isAsync = require('../utils/isAsync')
+import { GlobalHandlerAlreadySet, GlobalHandlerInvalid } from '../errors/internal/GlobalHandlerError'
+import AppError from '../errors/AppError'
+import isAsync from '../utils/isAsync'
+import { ErrorHandler, GlobalHandlerOptions, GracefulHttpClose, InitGlobalHandlers } from './types';
+import { checkIsDev, config } from '../config/config';
+import mapErrorNameToPreset from './../presets/errorMapper';
+import { FUNCTION_STRING, SIGINT, SIGQUIT, SIGTERM, UNCAUGHT_EXCEPTION, UNHANDLED_REJECTION } from '../constants/constants';
+import { logError, logWarning } from '../logger/logger';
+import { ConfigOptions } from './../config/types';
 
 
-function errorHandler(err, req, res, next) {
+function errorHandler: ErrorHandler (err, req, res, next) {
     const isDevEnvironment = checkIsDev()
 
     if (res.headerSent) {
@@ -21,20 +24,20 @@ function errorHandler(err, req, res, next) {
     }
 }
 
-function defaultErrorAnswer(err, req, res, isDev) {
+function defaultErrorAnswer(err: AppError, req: Request, res: Response, isDev?: boolean) {
     logError(err, req)
-    const options = {req, isDev}
+    const options: ConfigOptions = {req, isDev}
     const resBody = config.formatError(err, options)
     const status = err.statusCode || 500
     res.status(status).json(resBody)
 }
 
-const gracefulHttpClose = (server) => {
+const gracefulHttpClose: GracefulHttpClose = (server) => {
 
     const isServerObject = server && 
-        typeof server.listen === 'function' && 
-        typeof server.close === 'function' &&
-        typeof server.address === 'function'
+        typeof server.listen === FUNCTION_STRING && 
+        typeof server.close === FUNCTION_STRING &&
+        typeof server.address === FUNCTION_STRING
     ;
 
     if (!isServerObject) {
@@ -45,7 +48,7 @@ const gracefulHttpClose = (server) => {
     new Promise((resolve, reject) => {
       let finished = false
 
-      const done = (err) => {
+      const done = (err?: unknown) => {
         if (finished) return
         finished = true
 
@@ -70,7 +73,7 @@ function resetGlobalHandlerInitialized() {
     isGlobalHandlerInitialized = false
 }
 
-function initGlobalHandlers(options = {}) {
+function initGlobalHandlers(options: GlobalHandlerOptions = {}): void {
 
     const { 
         exitOnUnhandledRejection = true, 
@@ -131,7 +134,7 @@ function initGlobalHandlers(options = {}) {
                     }, ms)
                 )
             ]);
-        } catch(err) {
+        } catch(err: unknown) {
             logError(err)
             throw err
         }
@@ -142,12 +145,12 @@ function initGlobalHandlers(options = {}) {
         }
     }
 
-    const handleCrash = async (error) => {
+    const handleCrash = async (error: unknown) => {
         if (onCrash && typeof onCrash === 'function') {
             try {
                 await timeout((signal) => onCrash(error, signal))
 
-            } catch (err) {
+            } catch (err: unknown) {
                 logError(err);
             }
         }
@@ -167,14 +170,14 @@ function initGlobalHandlers(options = {}) {
         await handleFn(onShutdown)
     }
 
-    process.on('unhandledRejection', (reason) => {
+    process.on(UNHANDLED_REJECTION, (reason) => {
         logError(reason)
         if (exitOnUnhandledRejection) {
             safeShutdown(() => handleCrash(reason), 1)        
         }
     })
 
-    process.on('uncaughtException', (error, origin) => {
+    process.on(UNCAUGHT_EXCEPTION, (error, origin) => {
         logError(error)
         if (exitOnUncaughtException) {
             safeShutdown(() => handleCrash(error), 1)
@@ -185,12 +188,12 @@ function initGlobalHandlers(options = {}) {
         await Promise.all([handleServerClose(), handleShutdown()])
     }
 
-    process.on('SIGINT', () => safeShutdown(handleNormalShutdown))
-    process.on('SIGTERM', () => safeShutdown(handleNormalShutdown))
-    process.on('SIGQUIT', () => safeShutdown(handleNormalShutdown))
+    process.on(SIGINT, () => safeShutdown(handleNormalShutdown))
+    process.on(SIGTERM, () => safeShutdown(handleNormalShutdown))
+    process.on(SIGQUIT, () => safeShutdown(handleNormalShutdown))
 
     isGlobalHandlerInitialized = true
 
 }
 
-module.exports = {errorHandler, initGlobalHandlers, gracefulHttpClose, resetGlobalHandlerInitialized}
+export {errorHandler, initGlobalHandlers, gracefulHttpClose, resetGlobalHandlerInitialized}

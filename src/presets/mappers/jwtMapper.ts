@@ -1,6 +1,7 @@
-const { Unauthorized } = require('../presets');
+import { Unauthorized } from "../presets";
+import { Request } from 'express';
 
-const jwtMapper = (err, req, isDevEnvironment) => {
+const jwtMapper = (err: any, req: Request, isDevEnvironment: boolean) => {
     const {name, message} = err
 
     if (name === 'JsonWebTokenError') {
@@ -18,4 +19,4 @@ const jwtMapper = (err, req, isDevEnvironment) => {
 }
 
 
-module.exports = {jwtMapper}
+export default jwtMapper

@@ -1,5 +1,5 @@
-const { BadRequest } = require("../presets")
-import HttpStatus from './../../constants/httpStatus';
+import { BadRequest } from '../presets';
+import HttpStatus from '../../constants/httpStatus';
 
 const nameMapper = (err, req, isDevEnvironment) => {
     const { name, message } = err
@@ -17,4 +17,4 @@ const nameMapper = (err, req, isDevEnvironment) => {
     }
 }
 
-module.exports = {nameMapper}
+export default nameMapper

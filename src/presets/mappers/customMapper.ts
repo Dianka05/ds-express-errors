@@ -1,7 +1,9 @@
-const { config } = require("../../config/config")
-const { logWarning } = require("../../logger/logger")
+import { Request } from 'express';
+import AppError from '../../errors/AppError';
+import { config } from '../../config/config';
+import { logWarning } from '../../logger/logger';
 
-const customMapper = (err, req) => {
+const customMapper = (err: AppError | Error, req?: Request) => {
     if (config.customMappers && config.customMappers.length > 0) {
         for (const mapper of config.customMappers) {
             try {
@@ -14,9 +16,8 @@ const customMapper = (err, req) => {
             } catch (error) {
                 logWarning(`Custom mapper failed: ${error}`)
             }
-            
         }
     }
 }
 
-module.exports = {customMapper}
+export default customMapper

@@ -1,10 +1,10 @@
-const { getConfig } = require("../../config/config");
-import HttpStatus from './../../constants/httpStatus';
-const { checkIsDebug } = require("../../config/config");
-const { logDebug } = require("../../logger/logger");
-const { BadRequest, Conflict, NotFound, ServiceUnavailable, InternalServerError } = require("../presets");
+import { BadRequest, Conflict, InternalServerError, NotFound, ServiceUnavailable } from '../presets';
+import HttpStatus from '../../constants/httpStatus';
+import { Request } from 'express';
+import { checkIsDebug, getConfig } from '../../config/config';
+import { logDebug } from '../../logger/logger';
 
-const prismaMapper = (err, req, isDevEnvironment) => {
+const prismaMapper = (err: any, req: Request, isDevEnvironment: boolean) => {
     //
     const prismaClass = getConfig()?.errorClasses?.Prisma;
 
@@ -58,7 +58,7 @@ const prismaMapper = (err, req, isDevEnvironment) => {
 }
 
 // If config errorClasses defined
-const sendResponseForMappedError = (prisma, err, req, isDevEnvironment) => {
+const sendResponseForMappedError = (prisma, err: any, req: Request, isDevEnvironment:boolean) => {
     const { message } = err
     let formattedDetail;
 
@@ -92,7 +92,12 @@ const prismaCodeToHttpHandler = {
   [HttpStatus.SERVICE_UNAVAILABLE]: ServiceUnavailable,
 }
 
-const prismaCodes = {
+type PrismaMessage = {
+  dev: string,
+  prod: string,
+  status: number
+}
+const prismaCodes: Record<string, PrismaMessage> = {
   P2000: { dev: "The provided value for the column is too long for the column's type", prod: 'Invalid input value', status: HttpStatus.BAD_REQUEST },
   P2001: { dev: 'Record does not exist', prod: 'Resource not found', status: HttpStatus.NOT_FOUND },
   P2002: { dev: 'Unique constraint failed', prod: 'Resource already exists', status: HttpStatus.CONFLICT },
@@ -120,4 +125,4 @@ const prismaCodes = {
 
 
 
-module.exports = {prismaMapper}
+export default prismaMapper

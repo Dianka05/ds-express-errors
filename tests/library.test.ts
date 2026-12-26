@@ -1,10 +1,8 @@
 process.env.NODE_ENV = 'development';
-import AppError from './../src/errors/AppError';
+import { resetSetConfigCalled } from '../src/config/config';
+import AppError from '../src/errors/AppError';
+import { asyncHandler, errorHandler, Errors } from './../index.d';
 
-const { errorHandler } = require('../src/middleware/errorHandler');
-const { asyncHandler } = require('../src/middleware/asyncHandler');
-const { Errors } = require('../index'); 
-const { resetSetConfigCalled } = require('../src/config/config');
 
 global.console.error = jest.fn();
 global.console.warn = jest.fn();

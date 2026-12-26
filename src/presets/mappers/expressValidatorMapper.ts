@@ -1,7 +1,8 @@
-const { UnprocessableContent, BadRequest } = require("../presets")
+import AppError from '../../errors/AppError';
+import { UnprocessableContent, BadRequest } from '../presets';
 
-const expressValidatorMapper = (err, req, isDevEnvironment) => {
-    const isExpressValidatorError = (err) =>
+const expressValidatorMapper = (err: any, req?: Request, isDevEnvironment?: boolean) => {
+    const isExpressValidatorError = (err: any) =>
        err?.errors && Array.isArray(err.errors)
 
     if (isExpressValidatorError(err)) {
@@ -21,7 +22,7 @@ const expressValidatorMapper = (err, req, isDevEnvironment) => {
         let _errors = ''
 
         if (nestedErrors && nestedErrors.length > 0) {
-                _errors = nestedErrors?.map(nestedError => {
+                _errors = nestedErrors?.map((nestedError: any) => {
                     if (isUnknownFieldsError) {
                         if (isDevEnvironment) {
                             return `path: ${nestedError[0]?.path}; location: ${nestedError[0]?.location}; value: ${nestedError[0]?.value}`
@@ -53,4 +54,4 @@ const types = {
     unknown_fields: 'unknown_fields'  //400
 }
 
-module.exports = {expressValidatorMapper}
+export default expressValidatorMapper

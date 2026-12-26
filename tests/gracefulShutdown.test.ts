@@ -1,5 +1,5 @@
-const { resetGlobalHandlerInitialized } = require('../src/middleware/errorHandler');
-const { initGlobalHandlers } = require('../src/middleware/errorHandler');
+import { SIGINT, SIGQUIT, SIGTERM, UNCAUGHT_EXCEPTION, UNHANDLED_REJECTION } from "../src/constants/constants";
+import { initGlobalHandlers, resetGlobalHandlerInitialized } from "../src/middleware/errorHandler";
 
 describe('Graceful shutdown', () => {
   let exitMock;
@@ -18,18 +18,18 @@ describe('Graceful shutdown', () => {
     jest.clearAllMocks();
     jest.restoreAllMocks();
     jest.useRealTimers();
-    process.removeAllListeners('unhandledRejection');
-    process.removeAllListeners('uncaughtException');
-    process.removeAllListeners('SIGTERM');
-    process.removeAllListeners('SIGINT');
-    process.removeAllListeners('SIGQUIT');
+    process.removeAllListeners(UNHANDLED_REJECTION);
+    process.removeAllListeners(UNCAUGHT_EXCEPTION);
+    process.removeAllListeners(SIGTERM);
+    process.removeAllListeners(SIGINT);
+    process.removeAllListeners(SIGQUIT);
   });
 
     test('unhandledRejection triggers onCrash and exit 1', async () => {
         const onCrash = async function  () {}
         initGlobalHandler({ onCrash });
 
-        process.emit('unhandledRejection', new Error('boom'));
+        process.emit(UNHANDLED_REJECTION, new Error('boom'));
 
         await jest.advanceTimersByTimeAsync(100);
 
@@ -42,7 +42,7 @@ describe('Graceful shutdown', () => {
         const onShutdown = async function  () {}
         initGlobalHandler({ closeServer, onShutdown });
 
-        process.emit('SIGTERM');
+        process.emit(SIGTERM);
 
         await jest.advanceTimersByTimeAsync(100);
 
@@ -56,7 +56,7 @@ describe('Graceful shutdown', () => {
         
         initGlobalHandler({ closeServer });
 
-        process.emit('SIGTERM');
+        process.emit(SIGTERM);
 
         await jest.advanceTimersByTimeAsync(10000);
 
@@ -70,7 +70,7 @@ describe('Graceful shutdown', () => {
         const onCrash = async function  () {}
         initGlobalHandler({ onCrash, exitOnUnhandledRejection: false });
 
-        process.emit('unhandledRejection', new Error('minor issue'));
+        process.emit(UNHANDLED_REJECTION, new Error('minor issue'));
         
         await jest.advanceTimersByTimeAsync(100);
 
@@ -83,7 +83,7 @@ describe('Graceful shutdown', () => {
         
         initGlobalHandler({ closeServer, onShutdown });
 
-        process.emit('SIGTERM');
+        process.emit(SIGTERM);
 
         await jest.advanceTimersByTimeAsync(100);
 
@@ -91,7 +91,7 @@ describe('Graceful shutdown', () => {
         // expect(onShutdown).toHaveBeenCalled();
     });
 
-    test.each(['SIGINT', 'SIGQUIT'])('should handle %s signal correctly', async (signal) => {
+    test.each([SIGINT, SIGQUIT])('should handle %s signal correctly', async (signal) => {
         const onShutdown = async function  ()  {}
         initGlobalHandler({ onShutdown });
 
@@ -106,7 +106,7 @@ describe('Graceful shutdown', () => {
     test('should handle missing handlers gracefully', async () => {
         initGlobalHandler();
 
-        process.emit('SIGTERM');
+        process.emit(SIGTERM);
 
         await jest.advanceTimersByTimeAsync(100);
 
@@ -119,7 +119,7 @@ describe('Graceful shutdown', () => {
         
         initGlobalHandler({ onCrash });
 
-        process.emit('uncaughtException', error);
+        process.emit(UNCAUGHT_EXCEPTION, error);
 
         await jest.advanceTimersByTimeAsync(100);
 
@@ -131,7 +131,7 @@ describe('Graceful shutdown', () => {
         const onCrash = async function  () {new Error('onCrash failed')}
         initGlobalHandler({ onCrash });
 
-        process.emit('unhandledRejection', new Error('initial error'));
+        process.emit(UNHANDLED_REJECTION, new Error('initial error'));
 
         await jest.advanceTimersByTimeAsync(100);
 
@@ -142,7 +142,7 @@ describe('Graceful shutdown', () => {
         const closeServer = jest.fn(() => new Promise(() => {}));
         initGlobalHandler({ closeServer });
 
-        process.emit('SIGTERM');
+        process.emit(SIGTERM);
 
         await jest.advanceTimersByTimeAsync(10000);
 
@@ -158,7 +158,7 @@ describe('Graceful shutdown', () => {
         
         initGlobalHandler({ closeServer, onShutdown });
 
-        process.emit('SIGTERM');
+        process.emit(SIGTERM);
 
         await jest.advanceTimersByTimeAsync(100);
 

@@ -1,11 +1,12 @@
-const { config } = require("../config/config")
-const { checkLoggerExist } = require("../config/config")
-const { checkIsDev } = require("../config/config")
+import { config, checkLoggerExist, checkIsDev } from "../config/config";
+import AppError from "../errors/AppError";
+import { RateLimiters } from "./types";
+import { Request } from 'express'
 
-let rateLimiters;
-const MAX_REQUESTS = config?.maxLoggerRequests || 100;
+let rateLimiters: RateLimiters;
+const MAX_REQUESTS: number = config?.maxLoggerRequests || 100 as const;
 
-function logError(error, req) {
+function logError(error: AppError | Error , req?: Request): void {
 
     const isLogAllowed = checkRateLimit()
 
@@ -39,7 +40,7 @@ function logError(error, req) {
     }
 }
 
-function logInfo(rawMessage) {
+function logInfo(rawMessage: string): void {
 
     const isLogAllowed = checkRateLimit()
 
@@ -56,7 +57,7 @@ function logInfo(rawMessage) {
     }
 }
 
-function logWarning(rawMessage, req) {
+function logWarning(rawMessage: string, req?: Request): void {
 
     const isLogAllowed = checkRateLimit()
 
@@ -83,7 +84,7 @@ function logWarning(rawMessage, req) {
     }
 }
 
-function logDebug(rawMessage, req) {
+function logDebug(rawMessage: string, req?: Request): void {
 
     const isLogAllowed = checkRateLimit()
 
@@ -109,23 +110,23 @@ function logDebug(rawMessage, req) {
     }
 }
 
-const getTimestamp = () => {
+const getTimestamp = (): string => {
     return new Date().toISOString()
 }
 
-const safeUrl = (url) => {
+const safeUrl = (url: string): string => {
     return url.replace(/[\x00-\x1F\x7F-\x9F]/g, '')
 }
 
-const safeMessage = (msg) => {
+const safeMessage = (msg: string): string => {
     if (typeof msg !== 'string') return ''
     return msg.replace(/[\r\n]/g, '')
 }
 
-const checkRateLimit = () => {
-    const now = performance.now()
+const checkRateLimit = (): boolean => {
+    const now: number = performance.now()
     
-    const WINDOW_SIZE_IN_MS = 60 * 1000;
+    const WINDOW_SIZE_IN_MS: number = 60 * 1000;
 
     if (!rateLimiters) {
         rateLimiters = {
@@ -136,7 +137,7 @@ const checkRateLimit = () => {
         return true
     }
 
-    const elapsed = now - rateLimiters.startTime
+    const elapsed: number = now - rateLimiters.startTime
 
     if (elapsed < WINDOW_SIZE_IN_MS) {
         if (rateLimiters.count >= MAX_REQUESTS) {
@@ -162,7 +163,7 @@ const checkRateLimit = () => {
 
 }
 
-module.exports = {
+export {
     logError,
     logInfo,
     logWarning,

@@ -1,9 +1,9 @@
-const { config } = require("../../config/config");
-const { checkIsDebug } = require("../../config/config");
-const { logDebug } = require("../../logger/logger");
-const { BadRequest } = require("../presets");
+import { checkIsDebug, config } from '../../config/config';
+import { logDebug } from '../../logger/logger';
+import { BadRequest } from '../presets';
+import { Request } from 'express';
 
-const joiMapper = (err, req) => {
+const joiMapper = (err: any, req: Request) => {
     const joiErrorClass = config?.errorClasses?.Joi;
     if (joiErrorClass && err instanceof joiErrorClass.ValidationError) {
         return sendResponseForMappedError(err, req)
@@ -14,7 +14,7 @@ const joiMapper = (err, req) => {
     }
 }
 
-const sendResponseForMappedError = (err, req) => {
+const sendResponseForMappedError = (err: any, req: Request) => {
     const formattedMessage = getFormattedMessage(err)
             
     checkIsDebug() && logDebug(`Joi validation error details: ${formattedMessage}`, req)
@@ -22,13 +22,13 @@ const sendResponseForMappedError = (err, req) => {
     return BadRequest('[Validation Error]: ' + formattedMessage);
 }
 
-const getFormattedMessage = (err) => {
+const getFormattedMessage = (err: any) => {
     const formattedMessages = err.details
-    .map(detail => detail.message.replace(/"/g, ''))
+    .map((detail: any) => detail.message.replace(/"/g, ''))
     .join('; ')
 
     return formattedMessages
 }
 
 
-module.exports = {joiMapper}
+export default joiMapper

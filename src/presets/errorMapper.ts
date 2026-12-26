@@ -1,19 +1,20 @@
-const { config } = require("../config/config")
-import safeStringify from './../utils/safeStringify';
-const { checkIsDebug } = require("../config/config")
-const { logWarning, logDebug } = require("../logger/logger")
-const { customMapper } = require("./mappers/customMapper")
-const { expressValidatorMapper } = require("./mappers/expressValidatorMapper")
-const { joiMapper } = require("./mappers/joiMapper")
-const { mongooseMapper } = require("./mappers/mongooseMapper")
-const { nameMapper } = require("./mappers/nameMapper")
-const { jwtMapper } = require("./mappers/jwtMapper")
-const { prismaMapper } = require("./mappers/prismaMapper")
-const { sequelizeMapper } = require("./mappers/sequelizeMapper")
-const { zodMapper } = require("./mappers/zodMapper")
-const { presetErrors, InternalServerError } = require("./presets")
+import { config, checkIsDebug } from '../config/config';
+import { Request } from 'express';
+import AppError from '../errors/AppError';
+import safeStringify from '../utils/safeStringify';
+import { InternalServerError, presetErrors } from './presets';
+import { logDebug, logWarning } from './../logger/logger';
+import zodMapper from './mappers/zodMapper';
+import joiMapper from './mappers/joiMapper';
+import mongooseMapper from './mappers/mongooseMapper';
+import prismaMapper from './mappers/prismaMapper';
+import sequelizeMapper from './mappers/sequelizeMapper';
+import expressValidatorMapper from './mappers/expressValidatorMapper';
+import jwtMapper from './mappers/jwtMapper';
+import customMapper from './mappers/customMapper';
+import nameMapper from './mappers/nameMapper';
 
-const allMappers = {
+const allMappers: Record<string, Function> = {
     zod: zodMapper,
     joi: joiMapper,
     mongoose: mongooseMapper,
@@ -22,8 +23,7 @@ const allMappers = {
     expressValidator: expressValidatorMapper,
     jwt: jwtMapper
 };
-
-const mapErrorNameToPreset = (err, req, isDevEnvironment) => {
+const mapErrorNameToPreset = (err: any, req: Request, isDevEnvironment?: boolean): AppError => {
 
     if (!err || typeof err !== 'object') {
         logWarning(`Non-object error received in mapErrorNameToPreset: ${safeStringify(err)}`, req)
@@ -35,11 +35,14 @@ const mapErrorNameToPreset = (err, req, isDevEnvironment) => {
 
     const getActiveMappers = () => {
         const needMappers = config?.needMappers
+        if (!needMappers) {
+            return
+        }
         if (needMappers === null && !Array.isArray(needMappers)) {
             return Object.values(allMappers)
         }
 
-        return needMappers.map(n => allMappers[n]).filter(Boolean)
+        return needMappers.map((n: string) => allMappers[n]).filter(Boolean)
     }
 
     const mappers = getActiveMappers()
@@ -47,9 +50,11 @@ const mapErrorNameToPreset = (err, req, isDevEnvironment) => {
     const mapperFuncCustom = customMapper(err, req)
     if (mapperFuncCustom) return mapperFuncCustom
 
-    for (const mapper of mappers) {
-        const mapperFunc = mapper(err, req, isDevEnvironment)
-        if (mapperFunc) return mapperFunc
+    if (mappers) {
+        for (const mapper of mappers) {
+            const mapperFunc = mapper(err, req, isDevEnvironment)
+            if (mapperFunc) return mapperFunc
+        }  
     }
 
     const mapperFuncName = nameMapper(err, req, isDevEnvironment)
@@ -67,4 +72,4 @@ const mapErrorNameToPreset = (err, req, isDevEnvironment) => {
     return InternalServerError(saveMessage)
 }
 
-module.exports = {mapErrorNameToPreset}
+export default mapErrorNameToPreset

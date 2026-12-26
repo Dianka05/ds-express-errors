@@ -1,9 +1,9 @@
-const { config } = require("../../config/config")
-const { checkIsDebug } = require("../../config/config")
-const { logDebug } = require("../../logger/logger")
-const { BadRequest } = require("../presets")
+import { checkIsDebug, config } from '../../config/config';
+import { logDebug } from '../../logger/logger';
+import { BadRequest } from '../presets';
+import { Request } from 'express';
 
-const zodMapper = (err, req) => {
+const zodMapper = (err: any, req: Request) => {
 
     const zodErrorClass = config?.errorClasses?.Zod;
     if (zodErrorClass && err instanceof zodErrorClass.ZodError) {
@@ -15,7 +15,7 @@ const zodMapper = (err, req) => {
     }
 }
 
-const sendResponseForMappedError = (err, req) => {
+const sendResponseForMappedError = (err: any, req: Request) => {
     const formattedMessages = getFormattedMessage(err)
 
     checkIsDebug() && logDebug(`Zod validation error issues: ${formattedMessages}`, req)
@@ -23,8 +23,8 @@ const sendResponseForMappedError = (err, req) => {
     return BadRequest(`[Validation error]: ${formattedMessages}`)
 }
 
-const getFormattedMessage = (err) => {
-    const formattedMessages = err.issues.map(issue => {
+const getFormattedMessage = (err: any) => {
+    const formattedMessages = err.issues.map((issue: any) => {
         const path = issue.path.join('.')
         return `${path ? path + ': '  : ''}${issue.message}`
     }).join('; ')
@@ -34,4 +34,4 @@ const getFormattedMessage = (err) => {
 
 
 
-module.exports = {zodMapper}
+export default zodMapper

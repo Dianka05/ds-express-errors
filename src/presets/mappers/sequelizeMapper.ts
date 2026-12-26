@@ -1,11 +1,11 @@
-const { getConfig } = require("../../config/config")
-import safeStringify from './../../utils/safeStringify';
-const { checkIsDebug } = require("../../config/config")
-const { logDebug } = require("../../logger/logger")
-const { GatewayTimeout } = require("../presets")
-const { BadRequest, Conflict, NotFound, InternalServerError, ServiceUnavailable } = require("../presets")
+import { checkIsDebug, getConfig } from '../../config/config';
+import { logDebug } from '../../logger/logger';
+import safeStringify from '../../utils/safeStringify';
+import { BadRequest, Conflict, GatewayTimeout, InternalServerError, NotFound, ServiceUnavailable } from '../presets';
+import { Request } from 'express';
 
-const sequelizeMapper = (err, req, isDevEnvironment) => {
+
+const sequelizeMapper = (err: any, req: Request, isDevEnvironment: boolean) => {
     const sequelizeClass = getConfig()?.errorClasses?.Sequelize;
     if (sequelizeClass) {
         return sendResponseForMappedError(sequelizeClass, err, req, isDevEnvironment)
@@ -52,7 +52,7 @@ const sequelizeMapper = (err, req, isDevEnvironment) => {
         return NotFound(`${isDevEnvironment ? `${name}: ` + formattedMessage : 'Resource not found'}`);
     } else if (isSequelizeUniqueConstraintError) {
         const formattedMessage = err.errors
-            .map(error => error.message)
+            .map((error: any) => error.message)
             .join('; ')
             
         checkIsDebug() && logDebug(`Sequelize error: ${formattedMessage}`, req)
@@ -70,7 +70,7 @@ const sequelizeMapper = (err, req, isDevEnvironment) => {
         return Conflict(`${isDevEnvironment ? `${name}: ` + formattedMessage : 'Invalid reference'}`);
     } else if (isSequelizeValidationError ) {
         const formattedMessage = err.errors
-            .map(error => error.message)
+            .map((error: any) => error.message)
             .join('; ')
             
         checkIsDebug() && logDebug(`Sequelize validation error: ${formattedMessage}`, req)
@@ -98,7 +98,7 @@ const sequelizeMapper = (err, req, isDevEnvironment) => {
 
 
 // If config errorClasses defined
-const sendResponseForMappedError = (sequelize, err, req, isDevEnvironment) => {
+const sendResponseForMappedError = (sequelize, err: any, req: Request, isDevEnvironment: boolean) => {
     const { message } = err
 
     // 409
@@ -115,7 +115,7 @@ const sendResponseForMappedError = (sequelize, err, req, isDevEnvironment) => {
     }
     else if (err instanceof sequelize.UniqueConstraintError) {
         const formattedMessage = err.errors
-            .map(error => error.message)
+            .map((error: any) => error.message)
             .join('; ')
 
         checkIsDebug() && logDebug(`Sequelize: ${formattedMessage}`, req)
@@ -163,7 +163,7 @@ const sendResponseForMappedError = (sequelize, err, req, isDevEnvironment) => {
     // 400
      else if (err instanceof sequelize.ValidationError) {
         const formattedMessage = err.errors
-         .map(error => error.message)
+         .map((error: any) => error.message)
          .join('; ')
         
         checkIsDebug() && logDebug(`Sequelize: [ValidationError] ${formattedMessage}`, req)
@@ -216,4 +216,4 @@ const sendResponseForMappedError = (sequelize, err, req, isDevEnvironment) => {
 
 }
 
-module.exports = {sequelizeMapper}
+export default sequelizeMapper
