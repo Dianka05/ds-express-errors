@@ -1,5 +1,5 @@
 const { errorHandler } = require('../src/middleware/errorHandler');
-const AppError = require('../src/errors/AppError');
+import AppError from './../src/errors/AppError';
 const { resetSetConfigCalled } = require('../src/config/config');
 const { setConfig } = require('../src/config/config');
 

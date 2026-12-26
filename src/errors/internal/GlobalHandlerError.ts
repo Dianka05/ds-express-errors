@@ -1,5 +1,5 @@
-const { GLOBAL_HANDLER_CODES } = require("../../constants/errorCodes")
-const InternalError = require("./InternalError")
+import { GLOBAL_HANDLER_CODES } from "../../constants/errorCodes";
+import InternalError from './InternalError';
 
 class GlobalHandlerAlreadySet extends InternalError {
     constructor(message: string, caller: Function) {

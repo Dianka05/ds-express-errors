@@ -1,5 +1,5 @@
-const { safeStringify } = require("../../utils/safeStringify")
 const { BadRequest, Conflict } = require("../presets")
+import safeStringify from './../../utils/safeStringify';
 
 const mongooseMapper = (err, req, isDevEnvironment) => {
     const { name, code } = err

@@ -1,5 +1,5 @@
+import { CONFIG_CODES } from "../../constants/errorCodes";
 import InternalError from "./InternalError"
-const { CONFIG_CODES } = require("../../constants/errorCodes")
 
 class ConfigAlreadySet extends InternalError {
     constructor(message: string, caller: Function) {

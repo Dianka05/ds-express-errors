@@ -1,5 +1,5 @@
-const HttpStatus = require("../../constants/httpStatus")
 const { BadRequest } = require("../presets")
+import HttpStatus from './../../constants/httpStatus';
 
 const nameMapper = (err, req, isDevEnvironment) => {
     const { name, message } = err

@@ -1,7 +1,7 @@
 const { config } = require("../config/config")
+import safeStringify from './../utils/safeStringify';
 const { checkIsDebug } = require("../config/config")
 const { logWarning, logDebug } = require("../logger/logger")
-const { safeStringify } = require("../utils/safeStringify")
 const { customMapper } = require("./mappers/customMapper")
 const { expressValidatorMapper } = require("./mappers/expressValidatorMapper")
 const { joiMapper } = require("./mappers/joiMapper")

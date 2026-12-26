@@ -1,5 +1,5 @@
 const { config, checkIsDev } = require('../config/config')
-const AppError = require('../errors/AppError')
+import AppError from './../errors/AppError';
 const { GlobalHandlerAlreadySet, GlobalHandlerInvalid } = require('../errors/internal/GlobalHandlerError')
 const { logError, logWarning } = require('../logger/logger')
 const { mapErrorNameToPreset } = require('../presets/errorMapper')

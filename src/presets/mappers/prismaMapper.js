@@ -1,6 +1,6 @@
 const { getConfig } = require("../../config/config");
+import HttpStatus from './../../constants/httpStatus';
 const { checkIsDebug } = require("../../config/config");
-const HttpStatus = require("../../constants/httpStatus");
 const { logDebug } = require("../../logger/logger");
 const { BadRequest, Conflict, NotFound, ServiceUnavailable, InternalServerError } = require("../presets");
 

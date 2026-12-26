@@ -1,5 +1,5 @@
-const HttpStatus = require("../constants/httpStatus")
-const AppError = require("../errors/AppError")
+import HttpStatus from './../constants/httpStatus';
+import AppError from './../errors/AppError';
 
 function BadRequest(message = "Bad Request") {
     return new AppError(message, HttpStatus.BAD_REQUEST, true)

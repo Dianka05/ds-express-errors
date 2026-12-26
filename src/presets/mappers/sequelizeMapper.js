@@ -1,7 +1,7 @@
 const { getConfig } = require("../../config/config")
+import safeStringify from './../../utils/safeStringify';
 const { checkIsDebug } = require("../../config/config")
 const { logDebug } = require("../../logger/logger")
-const { safeStringify } = require("../../utils/safeStringify")
 const { GatewayTimeout } = require("../presets")
 const { BadRequest, Conflict, NotFound, InternalServerError, ServiceUnavailable } = require("../presets")
 

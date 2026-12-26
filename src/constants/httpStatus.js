@@ -14,4 +14,4 @@ const HttpStatus = {
     GATEWAY_TIMEOUT: 504,
 }
 
-module.exports = HttpStatus
+export default HttpStatus
