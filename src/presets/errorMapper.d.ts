@@ -1,4 +1,8 @@
-import { Request } from 'express';
-import { AppError } from '../errors/AppError';
+import { Request } from 'express'
+import { AppError } from '../errors/AppError'
 
-export function mapErrorNameToPreset(err: any, req?: Request, isDevEnvironment?: boolean): AppError
+export function mapErrorNameToPreset(
+    err: any,
+    req?: Request,
+    isDevEnvironment?: boolean,
+): AppError

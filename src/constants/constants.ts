@@ -13,5 +13,5 @@ export {
     SIGINT,
     SIGQUIT,
     SIGTERM,
-    FUNCTION_STRING
+    FUNCTION_STRING,
 }

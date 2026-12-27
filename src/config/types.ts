@@ -1,4 +1,4 @@
-import AppError from "../errors/AppError";
+import AppError from '../errors/AppError'
 import { Request } from 'express'
 
 export interface ConfigOptions {
@@ -6,41 +6,40 @@ export interface ConfigOptions {
     isDev: boolean
 }
 
-type ErrorConstructor = new (...args: any[]) => Error;
+type ErrorConstructor = new (...args: any[]) => Error
 
 export interface SequelizeErrorClasses {
-  ValidationError?: ErrorConstructor;
-  ForeignKeyConstraintError?: ErrorConstructor;
-  UniqueConstraintError?: ErrorConstructor;
-  OptimisticLockError?: ErrorConstructor;
-  EmptyResultError?: ErrorConstructor;
+    ValidationError?: ErrorConstructor
+    ForeignKeyConstraintError?: ErrorConstructor
+    UniqueConstraintError?: ErrorConstructor
+    OptimisticLockError?: ErrorConstructor
+    EmptyResultError?: ErrorConstructor
 
-  DatabaseError?: ErrorConstructor;
-  TimeoutError?: ErrorConstructor;
+    DatabaseError?: ErrorConstructor
+    TimeoutError?: ErrorConstructor
 
-  ConnectionError?: ErrorConstructor;
-  ConnectionRefusedError?: ErrorConstructor;
-  HostNotFoundError?: ErrorConstructor;
-  HostNotReachableError?: ErrorConstructor;
-  AccessDeniedError?: ErrorConstructor;
-  ConnectionAcquireTimeoutError?: ErrorConstructor;
-  ConnectionTimedOutError?: ErrorConstructor;
+    ConnectionError?: ErrorConstructor
+    ConnectionRefusedError?: ErrorConstructor
+    HostNotFoundError?: ErrorConstructor
+    HostNotReachableError?: ErrorConstructor
+    AccessDeniedError?: ErrorConstructor
+    ConnectionAcquireTimeoutError?: ErrorConstructor
+    ConnectionTimedOutError?: ErrorConstructor
 }
 
 export interface PrismaErrorClasses {
-  PrismaClientKnownRequestError?: ErrorConstructor;
-  PrismaClientUnknownRequestError?: ErrorConstructor;
-  PrismaClientRustPanicError?: ErrorConstructor;
-  PrismaClientInitializationError?: ErrorConstructor;
-  PrismaClientValidationError?: ErrorConstructor;
+    PrismaClientKnownRequestError?: ErrorConstructor
+    PrismaClientUnknownRequestError?: ErrorConstructor
+    PrismaClientRustPanicError?: ErrorConstructor
+    PrismaClientInitializationError?: ErrorConstructor
+    PrismaClientValidationError?: ErrorConstructor
 }
-
 
 export interface ErrorClasses {
     Zod?: { ZodError: new (...args: any[]) => Error }
     Joi?: { ValidationError: new (...args: any[]) => Error }
-    Sequelize?: SequelizeErrorClasses;
-    Prisma?: PrismaErrorClasses;
+    Sequelize?: SequelizeErrorClasses
+    Prisma?: PrismaErrorClasses
 }
 
 export interface Logger {
@@ -48,13 +47,20 @@ export interface Logger {
     warn(message: any, ...args: any[]): void
     info(message: any, ...args: any[]): void
     debug(message: any, ...args: any[]): void
-} 
+}
 
 export interface ErrorMapper {
     (err: AppError | Error, req?: Request): AppError | Error
 }
 
-type NeedMappers = 'zod' | 'joi' | 'expressValidator' | 'mongoose' | 'prisma' | 'sequelize' | 'jwt'
+type NeedMappers =
+    | 'zod'
+    | 'joi'
+    | 'expressValidator'
+    | 'mongoose'
+    | 'prisma'
+    | 'sequelize'
+    | 'jwt'
 
 export interface ErrorConfig {
     customLogger?: Logger | null

@@ -1,5 +1,5 @@
-import { CONFIG_CODES } from "../../constants/errorCodes";
-import InternalError from "./InternalError"
+import { CONFIG_CODES } from '../../constants/errorCodes'
+import InternalError from './InternalError'
 
 class ConfigAlreadySet extends InternalError {
     constructor(message: string, caller: Function) {
@@ -19,5 +19,4 @@ class ConfigInvalid extends InternalError {
     }
 }
 
-
-export {ConfigAlreadySet, ConfigInvalid, ConfigSettingMissing}
+export { ConfigAlreadySet, ConfigInvalid, ConfigSettingMissing }

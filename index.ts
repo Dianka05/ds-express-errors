@@ -1,10 +1,33 @@
-import AppError from "./src/errors/AppError"
+import AppError from './src/errors/AppError'
 
-const { setConfig } = require("./src/config/config")
-const { logError, logInfo, logWarning, logDebug } = require("./src/logger/logger")
-const { asyncHandler } = require("./src/middleware/asyncHandler")
-const { errorHandler, initGlobalHandlers, gracefulHttpClose } = require("./src/middleware/errorHandler")
-const { NotFound, Unauthorized, BadRequest, Conflict, TooManyRequests, InternalServerError, Forbidden, PaymentRequired, NotImplemented, BadGateway, ServiceUnavailable, UnprocessableContent, GatewayTimeout } = require("./src/presets/presets")
+const { setConfig } = require('./src/config/config')
+const {
+    logError,
+    logInfo,
+    logWarning,
+    logDebug,
+} = require('./src/logger/logger')
+const { asyncHandler } = require('./src/middleware/asyncHandler')
+const {
+    errorHandler,
+    initGlobalHandlers,
+    gracefulHttpClose,
+} = require('./src/middleware/errorHandler')
+const {
+    NotFound,
+    Unauthorized,
+    BadRequest,
+    Conflict,
+    TooManyRequests,
+    InternalServerError,
+    Forbidden,
+    PaymentRequired,
+    NotImplemented,
+    BadGateway,
+    ServiceUnavailable,
+    UnprocessableContent,
+    GatewayTimeout,
+} = require('./src/presets/presets')
 
 const Errors = {
     BadRequest,
@@ -19,7 +42,7 @@ const Errors = {
     NotImplemented,
     BadGateway,
     ServiceUnavailable,
-    GatewayTimeout
+    GatewayTimeout,
 } satisfies Record<string, typeof AppError>
 
 export {
@@ -33,5 +56,5 @@ export {
     logDebug,
     logWarning,
     Errors,
-    setConfig
+    setConfig,
 }

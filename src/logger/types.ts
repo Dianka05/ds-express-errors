@@ -1,5 +1,5 @@
 export interface RateLimiters {
     count: number
-    startTime: number,
-    hasWarned: boolean,
+    startTime: number
+    hasWarned: boolean
 }

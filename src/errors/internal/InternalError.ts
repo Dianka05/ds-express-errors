@@ -12,4 +12,4 @@ class InternalError extends Error {
     }
 }
 
-export default InternalError;
+export default InternalError

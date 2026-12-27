@@ -1,5 +1,5 @@
-import { BadRequest } from '../presets';
-import HttpStatus from '../../constants/httpStatus';
+import { BadRequest } from '../presets'
+import HttpStatus from '../../constants/httpStatus'
 
 const nameMapper = (err, req, isDevEnvironment) => {
     const { name, message } = err
@@ -9,10 +9,14 @@ const nameMapper = (err, req, isDevEnvironment) => {
     }
 
     if (name === 'SyntaxError') {
-        const isBadRequestCode = err.status === HttpStatus.BAD_REQUEST || err.statusCode === HttpStatus.BAD_REQUEST
+        const isBadRequestCode =
+            err.status === HttpStatus.BAD_REQUEST ||
+            err.statusCode === HttpStatus.BAD_REQUEST
         const isJsonError = message.includes('JSON')
         if (isBadRequestCode || isJsonError) {
-            return BadRequest(isDevEnvironment ? message : "Invalid JSON format")        
+            return BadRequest(
+                isDevEnvironment ? message : 'Invalid JSON format',
+            )
         }
     }
 }

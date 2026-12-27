@@ -1,5 +1,5 @@
 import { NextFunction, Request, Response } from 'express'
-import AppError from '../errors/AppError';
+import AppError from '../errors/AppError'
 
 export interface GlobalHandlerOptions {
     exitOnUnhandledRejection?: boolean
@@ -10,8 +10,15 @@ export interface GlobalHandlerOptions {
     maxTimeout?: number
 }
 
-export type GracefulHttpClose = (server: any) => (signal?: AbortSignal) => Promise<void>
+export type GracefulHttpClose = (
+    server: any,
+) => (signal?: AbortSignal) => Promise<void>
 
-export type ErrorHandler = (err: Error | AppError, req: Request, res: Response, next: NextFunction) => void
+export type ErrorHandler = (
+    err: Error | AppError,
+    req: Request,
+    res: Response,
+    next: NextFunction,
+) => void
 
 export type InitGlobalHandlers = (options?: GlobalHandlerOptions) => void
